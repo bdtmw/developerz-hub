@@ -30,8 +30,17 @@ export default function AdminLogin() {
   return (
     <main className="adm-login-wrap">
       <div className="adm-login-card">
-        <p className="adm-brand">Developerz Hub</p>
-        <h1 className="adm-login-title">Admin</h1>
+        <div className="adm-login-logo">
+          <span className="adm-login-mark">DH</span>
+          <div className="adm-login-brand">
+            <span className="adm-brand-name">Developerz Hub</span>
+            <span className="adm-brand-sub">Admin panel</span>
+          </div>
+        </div>
+
+        <h1 className="adm-login-heading">Sign in</h1>
+        <p className="adm-login-sub">Enter your admin password to continue.</p>
+
         <form onSubmit={handleSubmit} className="adm-login-form">
           <label className="adm-label">
             Password
@@ -42,12 +51,12 @@ export default function AdminLogin() {
               autoFocus
               autoComplete="current-password"
               className="adm-input"
-              placeholder="••••••••"
+              placeholder="••••••••••••"
             />
           </label>
           {error && <p className="adm-error" role="alert">{error}</p>}
           <button type="submit" className="adm-btn" disabled={loading}>
-            {loading ? 'Signing in…' : 'Sign in'}
+            {loading ? 'Signing in…' : 'Sign in →'}
           </button>
         </form>
       </div>
