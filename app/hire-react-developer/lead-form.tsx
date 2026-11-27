@@ -28,6 +28,18 @@ export function LeadForm({ id = 'lp-form' }: { id?: string }) {
 
     const mailto = `mailto:info@developerzhub.com?subject=${encodeURIComponent('Project enquiry via developerzhub.com')}&body=${encodeURIComponent(brief)}`;
     window.location.href = mailto;
+
+    fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: f.get('name'),
+        email: f.get('email'),
+        service: f.get('service'),
+        description: f.get('description'),
+      }),
+    }).catch(() => {});
+
     setSent(true);
   }
 

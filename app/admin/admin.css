@@ -1,0 +1,341 @@
+/* ── Admin panel ── */
+:root {
+  --adm-bg: #100b17;
+  --adm-panel: #1d1121;
+  --adm-border: #2e2040;
+  --adm-accent: #f263b0;
+  --adm-fg: #e8e0f0;
+  --adm-muted: #8b7fa0;
+  --adm-hover: #251630;
+}
+
+/* ── Login ── */
+.adm-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--adm-bg);
+  padding: 24px;
+}
+
+.adm-login-card {
+  background: var(--adm-panel);
+  border: 1px solid var(--adm-border);
+  border-radius: 16px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.adm-brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-accent);
+  margin: 0 0 16px;
+}
+
+.adm-login-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--adm-fg);
+  margin: 0 0 28px;
+  letter-spacing: -0.03em;
+}
+
+.adm-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adm-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+}
+
+.adm-input {
+  background: var(--adm-bg);
+  border: 1px solid var(--adm-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--adm-fg);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.adm-input:focus {
+  border-color: var(--adm-accent);
+}
+
+.adm-error {
+  font-size: 13px;
+  color: #f26363;
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(242, 99, 99, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(242, 99, 99, 0.25);
+}
+
+.adm-btn {
+  background: var(--adm-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.adm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.adm-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* ── Dashboard layout ── */
+.adm-wrap {
+  min-height: 100vh;
+  background: var(--adm-bg);
+  color: var(--adm-fg);
+}
+
+.adm-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  height: 56px;
+  border-bottom: 1px solid var(--adm-border);
+  background: var(--adm-panel);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.adm-header .adm-brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-accent);
+  margin: 0;
+}
+
+.adm-header-title {
+  font-size: 13px;
+  color: var(--adm-muted);
+  flex: 1;
+}
+
+.adm-logout-form { margin: 0; }
+
+.adm-logout-btn {
+  font-size: 12px;
+  color: var(--adm-muted);
+  background: none;
+  border: 1px solid var(--adm-border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.adm-logout-btn:hover {
+  color: var(--adm-fg);
+  border-color: var(--adm-muted);
+}
+
+/* ── Main content ── */
+.adm-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── Setup banner ── */
+.adm-setup-banner {
+  background: color-mix(in srgb, #f5b942 10%, var(--adm-panel));
+  border: 1px solid color-mix(in srgb, #f5b942 30%, transparent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--adm-fg);
+}
+
+.adm-setup-banner code {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: rgba(0,0,0,0.3);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* ── Stats row ── */
+.adm-stats-row {
+  display: flex;
+  gap: 1px;
+  background: var(--adm-border);
+  border: 1px solid var(--adm-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.adm-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  background: var(--adm-panel);
+  gap: 4px;
+}
+
+.adm-stat-divider {
+  border-left: 1px solid var(--adm-border);
+}
+
+.adm-stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--adm-fg);
+  line-height: 1;
+}
+
+.adm-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+}
+
+/* ── Sections ── */
+.adm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adm-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--adm-fg);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.adm-empty {
+  font-size: 14px;
+  color: var(--adm-muted);
+  margin: 0;
+  padding: 24px 0;
+}
+
+/* ── Tables ── */
+.adm-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.adm-table th {
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+  background: var(--adm-panel);
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-table td {
+  padding: 11px 16px;
+  color: var(--adm-fg);
+  border-bottom: 1px solid var(--adm-border);
+  vertical-align: top;
+}
+
+.adm-table tr:last-child td {
+  border-bottom: none;
+}
+
+.adm-table tbody tr {
+  background: var(--adm-bg);
+  transition: background 0.1s;
+}
+
+.adm-table tbody tr:hover {
+  background: var(--adm-hover);
+}
+
+.adm-td-date {
+  white-space: nowrap;
+  color: var(--adm-muted);
+  font-size: 12px;
+  min-width: 140px;
+}
+
+.adm-td-model {
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--adm-muted);
+}
+
+.adm-td-brief {
+  max-width: 320px;
+  color: var(--adm-muted);
+  font-size: 12px;
+}
+
+.adm-link {
+  color: var(--adm-accent);
+  text-decoration: none;
+}
+
+.adm-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .adm-stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .adm-stat-divider {
+    border-left: none;
+    border-top: 1px solid var(--adm-border);
+  }
+  .adm-login-card {
+    padding: 28px 20px;
+  }
+}

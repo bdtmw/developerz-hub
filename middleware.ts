@@ -3,10 +3,11 @@ import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
-  if (request.nextUrl.pathname.startsWith('/temp')) {
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith('/temp') || pathname.startsWith('/admin')) {
     response.headers.set('x-bare-layout', '1');
   }
   return response;
 }
 
-export const config = { matcher: ['/temp', '/temp/'] };
+export const config = { matcher: ['/temp', '/temp/', '/admin', '/admin/:path*'] };

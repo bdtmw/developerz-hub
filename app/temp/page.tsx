@@ -1,6 +1,6 @@
 import './temp.css';
-import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
+import { SignupForm } from './signup-form';
 export const metadata = pageMetadata('/temp/');
 
 export default function Page() {
@@ -37,9 +37,7 @@ export default function Page() {
           </ul>
         </div>
 
-        <Link href="/contact/" className="button ph-cta">
-          Claim early bird access <span aria-hidden="true">↗</span>
-        </Link>
+        <SignupForm />
 
         <p className="ph-note">
           Or email us directly at{' '}
