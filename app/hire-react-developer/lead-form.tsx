@@ -10,46 +10,37 @@ const HIRING_MODELS = [
 ];
 
 export function LeadForm({ id = 'lp-form' }: { id?: string }) {
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setState('loading');
     const f = new FormData(e.currentTarget);
-    const brief = [
-      'DEVELOPERZ HUB — REACT HIRING BRIEF',
-      '',
-      `Name: ${f.get('name')}`,
-      `Email: ${f.get('email')}`,
-      `Hiring model: ${f.get('service')}`,
-      '',
-      `Project description:`,
-      f.get('description'),
-    ].join('\n');
 
-    const mailto = `mailto:info@developerzhub.com?subject=${encodeURIComponent('Project enquiry via developerzhub.com')}&body=${encodeURIComponent(brief)}`;
-    window.location.href = mailto;
-
-    fetch('/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: f.get('name'),
-        email: f.get('email'),
-        service: f.get('service'),
-        description: f.get('description'),
-      }),
-    }).catch(() => {});
-
-    setSent(true);
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: f.get('name'),
+          email: f.get('email'),
+          service: f.get('service'),
+          description: f.get('description'),
+        }),
+      });
+      setState(res.ok ? 'done' : 'error');
+    } catch {
+      setState('error');
+    }
   }
 
-  if (sent) {
+  if (state === 'done') {
     return (
       <div className="lp-form-success" role="status">
         <span className="lp-success-icon" aria-hidden="true">✓</span>
-        <strong>Your email draft is open.</strong>
-        <p>Review the brief in your email app and hit send to info@developerzhub.com. We reply within 24 hours.</p>
-        <button className="button lp-form-btn" onClick={() => setSent(false)}>Send another brief</button>
+        <strong>Brief received.</strong>
+        <p>We&rsquo;ll review your brief and get back to you within 24 hours.</p>
+        <button className="button lp-form-btn" onClick={() => setState('idle')}>Send another brief</button>
       </div>
     );
   }
@@ -59,26 +50,31 @@ export function LeadForm({ id = 'lp-form' }: { id?: string }) {
       <div className="lp-form-row">
         <label className="lp-label">
           Full name <span aria-hidden="true">*</span>
-          <input name="name" required autoComplete="name" placeholder="Alex Morgan" maxLength={100} />
+          <input name="name" required autoComplete="name" placeholder="Alex Morgan" maxLength={100} disabled={state === 'loading'} />
         </label>
         <label className="lp-label">
           Work email <span aria-hidden="true">*</span>
-          <input name="email" type="email" required autoComplete="email" placeholder="alex@company.com" maxLength={200} />
+          <input name="email" type="email" required autoComplete="email" placeholder="alex@company.com" maxLength={200} disabled={state === 'loading'} />
         </label>
       </div>
       <label className="lp-label">
         Hiring model
-        <select name="service">
+        <select name="service" disabled={state === 'loading'}>
           {HIRING_MODELS.map(s => <option key={s}>{s}</option>)}
         </select>
       </label>
       <label className="lp-label">
         Project description <span aria-hidden="true">*</span>
         <textarea name="description" required minLength={20} maxLength={2000}
-          placeholder="What are you building, who is it for, and what would make it a success?" rows={4} />
+          placeholder="What are you building, who is it for, and what would make it a success?" rows={4} disabled={state === 'loading'} />
       </label>
-      <button type="submit" className="button lp-form-btn">Prepare hiring brief ↗</button>
-      <p className="lp-form-note">Prepared locally. Review the draft in your email app before sending. Do not include passwords or confidential records.</p>
+      {state === 'error' && (
+        <p className="lp-form-error" role="alert">Something went wrong — please try again or email us directly at info@developerzhub.com.</p>
+      )}
+      <button type="submit" className="button lp-form-btn" disabled={state === 'loading'}>
+        {state === 'loading' ? 'Sending…' : 'Send hiring brief ↗'}
+      </button>
+      <p className="lp-form-note">We review every brief personally and reply within 24 hours.</p>
     </form>
   );
 }
