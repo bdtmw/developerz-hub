@@ -1,226 +1,288 @@
 'use client';
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
 
-type ProductType = 'mvp' | 'full' | null;
+type Answers = {
+  what: string;
+  who: string;
+  core: string;
+  timing: string;
+  name: string;
+  email: string;
+  productType: 'mvp' | 'full' | '';
+};
+
+const TIMING_OPTIONS = [
+  'Just exploring',
+  'Within a month',
+  '1–3 months',
+  'I have a specific deadline',
+];
+
+const TOTAL_STEPS = 7;
 
 export default function MvpQualifyForm() {
-  // Brief fields
-  const [what, setWhat] = useState('');
-  const [who, setWho] = useState('');
-  const [core, setCore] = useState('');
-  const [timing, setTiming] = useState('');
-  // Identity
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  // Steps
-  const [step, setStep] = useState<1 | 2>(1);
-  const [productType, setProductType] = useState<ProductType>(null);
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<Answers>({
+    what: '', who: '', core: '', timing: '', name: '', email: '', productType: '',
+  });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement | HTMLInputElement | null>(null);
 
-  /* ── Steps ── */
-  function goToStep2(e: FormEvent) {
-    e.preventDefault();
-    setStep(2);
+  useEffect(() => {
+    setTimeout(() => {
+      if (inputRef.current) inputRef.current.focus();
+    }, 80);
+  }, [step]);
+
+  function set(key: keyof Answers, val: string) {
+    setAnswers(prev => ({ ...prev, [key]: val }));
   }
 
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!productType) return;
-    const typeLabel = productType === 'mvp'
+  function canAdvance() {
+    switch (step) {
+      case 0: return answers.what.trim().length >= 15;
+      case 1: return answers.who.trim().length >= 3;
+      case 2: return answers.core.trim().length >= 10;
+      case 3: return answers.timing !== '';
+      case 4: return answers.name.trim().length >= 2;
+      case 5: return answers.email.includes('@') && answers.email.includes('.');
+      case 6: return answers.productType !== '';
+      default: return false;
+    }
+  }
+
+  function next(e?: FormEvent) {
+    e?.preventDefault();
+    if (!canAdvance()) return;
+    if (step < TOTAL_STEPS - 1) { setStep(s => s + 1); return; }
+    submit();
+  }
+
+  function handleKey(e: KeyboardEvent) {
+    if (e.key === 'Enter' && !e.shiftKey && step !== 0 && step !== 2) {
+      e.preventDefault();
+      if (canAdvance()) next();
+    }
+  }
+
+  async function submit() {
+    setSending(true);
+    const typeLabel = answers.productType === 'mvp'
       ? 'MVP (9-day, fixed scope, from $999)'
       : 'Full product (custom scope, quote on request)';
-    const body = [
-      'MVP DEVELOPMENT BRIEF — DEVELOPERZ HUB',
-      '',
-      `Name: ${name}`,
-      `Email: ${email}`,
-      '',
-      'WHAT ARE YOU BUILDING?',
-      what,
-      '',
-      'WHO IS IT FOR?',
-      who,
-      '',
-      'CORE FEATURE / DAY-ONE MUST-HAVE',
-      core,
-      '',
-      `WHEN DO YOU NEED TO LAUNCH: ${timing || 'Not specified'}`,
-      '',
-      `BUILDING: ${typeLabel}`,
-    ].join('\n');
-    const href = `mailto:info@developerzhub.com?subject=${encodeURIComponent('MVP Brief — ' + name)}&body=${encodeURIComponent(body)}`;
-    window.location.href = href;
+    try {
+      await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: answers.name,
+          email: answers.email,
+          service: typeLabel,
+          description: `What: ${answers.what}\n\nWho: ${answers.who}\n\nCore feature: ${answers.core}\n\nTimeline: ${answers.timing}`,
+        }),
+      });
+    } catch { /* silent — still show success */ }
+    setSending(false);
     setSubmitted(true);
   }
 
-  /* ── Guards ── */
-  const briefReady = what.trim().length >= 15 && who.trim().length >= 3 && core.trim().length >= 10;
-  const canContinue = briefReady && name.trim().length >= 2 && email.includes('@');
+  if (submitted) {
+    return (
+      <div className="mvp-qf-done" role="status">
+        <span className="mvp-qf-done-icon" aria-hidden="true">✓</span>
+        <p className="mvp-qf-done-title">Brief received.</p>
+        <p className="mvp-qf-done-sub">
+          We&rsquo;ll review it and get back to you within 24 hours.
+        </p>
+      </div>
+    );
+  }
+
+  const progress = ((step) / TOTAL_STEPS) * 100;
 
   return (
-    <form className="mvp-qualify-form" onSubmit={step === 1 ? goToStep2 : handleSubmit} noValidate>
+    <form className="mvp-qualify-form" onSubmit={next} noValidate>
 
-      {/* Step indicator */}
-      <div className="mvp-qf-steps" aria-label={`Step ${step} of 2`}>
-        <span className={`mvp-qf-step ${step === 1 ? 'active' : 'done'}`} aria-current={step === 1 ? 'step' : undefined}>
-          {step > 1 ? '✓' : '1'}
-        </span>
-        <span className="mvp-qf-step-line" aria-hidden="true" />
-        <span className={`mvp-qf-step ${step === 2 ? 'active' : ''}`} aria-current={step === 2 ? 'step' : undefined}>2</span>
-        <span className="mvp-qf-step-label">Step {step} of 2</span>
+      {/* Progress bar */}
+      <div className="mvp-qf-progress" role="progressbar" aria-valuenow={step} aria-valuemax={TOTAL_STEPS}>
+        <div className="mvp-qf-progress-fill" style={{ width: `${progress}%` }} />
       </div>
 
-      {/* ── STEP 1 — The brief ── */}
-      {step === 1 && <>
-        <p className="mvp-qf-heading">Your project brief</p>
+      {/* Step counter */}
+      <p className="mvp-qf-step-label">{step + 1} / {TOTAL_STEPS}</p>
 
-        <label className="mvp-qf-label">
-          What are you building?
+      {/* ── Step 0: What are you building ── */}
+      {step === 0 && (
+        <div className="mvp-qf-field">
+          <label className="mvp-qf-question" htmlFor="qf-what">
+            What are you building?
+          </label>
           <textarea
+            id="qf-what"
             className="mvp-qf-textarea"
-            rows={2}
-            required
+            rows={3}
+            value={answers.what}
+            onChange={e => set('what', e.target.value)}
+            placeholder="Describe the product — what it is and what problem it solves."
             minLength={15}
             maxLength={800}
-            value={what}
-            onChange={e => setWhat(e.target.value)}
-            placeholder="Describe the product — what it is and what problem it solves."
+            ref={el => { inputRef.current = el; }}
           />
-        </label>
+        </div>
+      )}
 
-        <label className="mvp-qf-label">
-          Who is it for?
+      {/* ── Step 1: Who is it for ── */}
+      {step === 1 && (
+        <div className="mvp-qf-field">
+          <label className="mvp-qf-question" htmlFor="qf-who">
+            Who is it for?
+          </label>
           <input
+            id="qf-who"
             className="mvp-qf-input"
             type="text"
-            required
-            maxLength={200}
-            value={who}
-            onChange={e => setWho(e.target.value)}
+            value={answers.who}
+            onChange={e => set('who', e.target.value)}
+            onKeyDown={handleKey}
             placeholder="e.g. small business owners, freelancers, HR teams…"
+            maxLength={200}
+            ref={el => { inputRef.current = el; }}
           />
-        </label>
+        </div>
+      )}
 
-        <label className="mvp-qf-label">
-          What must it do on day one?
+      {/* ── Step 2: Core feature ── */}
+      {step === 2 && (
+        <div className="mvp-qf-field">
+          <label className="mvp-qf-question" htmlFor="qf-core">
+            What must it do on day one?
+          </label>
           <textarea
+            id="qf-core"
             className="mvp-qf-textarea"
-            rows={2}
-            required
+            rows={3}
+            value={answers.core}
+            onChange={e => set('core', e.target.value)}
+            placeholder="The single most important action a user needs to complete."
             minLength={10}
             maxLength={800}
-            value={core}
-            onChange={e => setCore(e.target.value)}
-            placeholder="The single most important action a user needs to complete."
+            ref={el => { inputRef.current = el; }}
           />
-        </label>
+        </div>
+      )}
 
-        <label className="mvp-qf-label">
-          When do you need to launch?
-          <select
-            className="mvp-qf-input mvp-qf-select"
-            value={timing}
-            onChange={e => setTiming(e.target.value)}
-          >
-            <option value="">— Select —</option>
-            <option value="Just exploring">Just exploring</option>
-            <option value="Within a month">Within a month</option>
-            <option value="1–3 months">1–3 months</option>
-            <option value="I have a specific deadline">I have a specific deadline</option>
-          </select>
-        </label>
+      {/* ── Step 3: Timeline ── */}
+      {step === 3 && (
+        <div className="mvp-qf-field">
+          <p className="mvp-qf-question">When do you need to launch?</p>
+          <div className="mvp-qf-options" role="radiogroup">
+            {TIMING_OPTIONS.map(opt => (
+              <label key={opt} className={`mvp-qf-option ${answers.timing === opt ? 'selected' : ''}`}>
+                <input
+                  type="radio"
+                  name="timing"
+                  value={opt}
+                  checked={answers.timing === opt}
+                  onChange={() => { set('timing', opt); }}
+                  className="mvp-qf-radio"
+                />
+                <span className="mvp-qf-option-text">{opt}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
 
-        <div className="mvp-qf-divider" aria-hidden="true" />
-
-        <label className="mvp-qf-label">
-          Your name
+      {/* ── Step 4: Name ── */}
+      {step === 4 && (
+        <div className="mvp-qf-field">
+          <label className="mvp-qf-question" htmlFor="qf-name">
+            Your name
+          </label>
           <input
+            id="qf-name"
             className="mvp-qf-input"
             type="text"
-            required
+            value={answers.name}
+            onChange={e => set('name', e.target.value)}
+            onKeyDown={handleKey}
+            placeholder="Alex Morgan"
             maxLength={100}
             autoComplete="name"
-            value={name}
-            onChange={e => setName(e.target.value)}
-            placeholder="Alex Morgan"
+            ref={el => { inputRef.current = el; }}
           />
-        </label>
+        </div>
+      )}
 
-        <label className="mvp-qf-label">
-          Email address
+      {/* ── Step 5: Email ── */}
+      {step === 5 && (
+        <div className="mvp-qf-field">
+          <label className="mvp-qf-question" htmlFor="qf-email">
+            Your email address
+          </label>
           <input
+            id="qf-email"
             className="mvp-qf-input"
             type="email"
-            required
+            value={answers.email}
+            onChange={e => set('email', e.target.value)}
+            onKeyDown={handleKey}
+            placeholder="alex@company.com"
             maxLength={200}
             autoComplete="email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            placeholder="alex@company.com"
+            ref={el => { inputRef.current = el; }}
           />
-        </label>
-
-        <button type="submit" className="button mvp-qf-submit" disabled={!canContinue}>
-          Continue <span aria-hidden="true">→</span>
-        </button>
-
-        <p className="mvp-qf-note">Free scope call · Response within 24 h</p>
-      </>}
-
-      {/* ── STEP 2 — MVP or full product ── */}
-      {step === 2 && <>
-        <p className="mvp-qf-heading">MVP or full product?</p>
-        <p className="mvp-qf-sub">We scope both — pick the one that fits where you are.</p>
-
-        <div className="mvp-qf-options" role="radiogroup" aria-label="Product type">
-          <label className={`mvp-qf-option ${productType === 'mvp' ? 'selected' : ''}`}>
-            <input type="radio" name="product_type" value="mvp" checked={productType === 'mvp'} onChange={() => setProductType('mvp')} className="mvp-qf-radio" />
-            <div className="mvp-qf-option-inner">
-              <div className="mvp-qf-option-top">
-                <span className="mvp-qf-option-title">MVP</span>
-                <span className="mvp-qf-option-badge">From $999</span>
-              </div>
-              <p className="mvp-qf-option-desc">One core flow. Ships in 9 days. Fixed scope and fixed price — no surprises.</p>
-              <ul className="mvp-qf-option-list">
-                <li>Fixed feature list</li>
-                <li>9-day delivery</li>
-                <li>You own the code</li>
-              </ul>
-            </div>
-          </label>
-
-          <label className={`mvp-qf-option ${productType === 'full' ? 'selected' : ''}`}>
-            <input type="radio" name="product_type" value="full" checked={productType === 'full'} onChange={() => setProductType('full')} className="mvp-qf-radio" />
-            <div className="mvp-qf-option-inner">
-              <div className="mvp-qf-option-top">
-                <span className="mvp-qf-option-title">Full product</span>
-                <span className="mvp-qf-option-badge outline">Quote on request</span>
-              </div>
-              <p className="mvp-qf-option-desc">Multi-phase build, custom scope. We quote a fixed price before anything starts.</p>
-              <ul className="mvp-qf-option-list">
-                <li>Custom scope &amp; timeline</li>
-                <li>Dedicated team</li>
-                <li>Fixed-price phases</li>
-              </ul>
-            </div>
-          </label>
         </div>
+      )}
 
-        {submitted ? (
-          <p className="mvp-qf-note" role="status">
-            Email draft opened — just hit send. Or write to{' '}
-            <a href="mailto:info@developerzhub.com">info@developerzhub.com</a>.
-          </p>
-        ) : (
-          <>
-            <button type="submit" className="button mvp-qf-submit" disabled={!productType}>
-              Get my free quote <span aria-hidden="true">↗</span>
-            </button>
-            <p className="mvp-qf-note">Free scope call · No commitment</p>
-          </>
+      {/* ── Step 6: MVP or full product ── */}
+      {step === 6 && (
+        <div className="mvp-qf-field">
+          <p className="mvp-qf-question">MVP or full product?</p>
+          <p className="mvp-qf-sub">We scope both — pick the one that fits where you are.</p>
+          <div className="mvp-qf-options mvp-qf-product-options" role="radiogroup">
+            <label className={`mvp-qf-option mvp-qf-product-opt ${answers.productType === 'mvp' ? 'selected' : ''}`}>
+              <input type="radio" name="product_type" value="mvp" checked={answers.productType === 'mvp'} onChange={() => set('productType', 'mvp')} className="mvp-qf-radio" />
+              <div className="mvp-qf-option-inner">
+                <div className="mvp-qf-option-top">
+                  <span className="mvp-qf-option-title">MVP</span>
+                  <span className="mvp-qf-option-badge">From $999</span>
+                </div>
+                <p className="mvp-qf-option-desc">One core flow. Ships in 9 days. Fixed scope and fixed price.</p>
+              </div>
+            </label>
+            <label className={`mvp-qf-option mvp-qf-product-opt ${answers.productType === 'full' ? 'selected' : ''}`}>
+              <input type="radio" name="product_type" value="full" checked={answers.productType === 'full'} onChange={() => set('productType', 'full')} className="mvp-qf-radio" />
+              <div className="mvp-qf-option-inner">
+                <div className="mvp-qf-option-top">
+                  <span className="mvp-qf-option-title">Full product</span>
+                  <span className="mvp-qf-option-badge outline">Quote on request</span>
+                </div>
+                <p className="mvp-qf-option-desc">Multi-phase build, custom scope. Fixed price per phase.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+      )}
+
+      {/* Nav row */}
+      <div className="mvp-qf-nav">
+        {step > 0 && (
+          <button type="button" className="mvp-qf-back" onClick={() => setStep(s => s - 1)}>
+            ← Back
+          </button>
         )}
-      </>}
+        <button
+          type="submit"
+          className="button mvp-qf-submit"
+          disabled={!canAdvance() || sending}
+        >
+          {sending ? 'Sending…' : step === TOTAL_STEPS - 1 ? 'Get my free quote ↗' : 'Continue →'}
+        </button>
+      </div>
 
+      <p className="mvp-qf-note">Free scope call · Response within 24 h</p>
     </form>
   );
 }
