@@ -1047,3 +1047,129 @@ body.site-light .mvp-qf-input:focus,
 body.site-light .mvp-qf-textarea:focus {
   border-color: #c4186e;
 }
+
+/* ── Stats strip ── */
+.mvp-stats-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 28px 5.5%;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 60%, transparent);
+  flex-wrap: wrap;
+}
+
+.mvp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 40px;
+  text-align: center;
+}
+
+.mvp-stat-num {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.mvp-stat-label {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.mvp-stat-div {
+  width: 1px;
+  height: 40px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .mvp-stats-strip { gap: 0; }
+  .mvp-stat { padding: 12px 20px; }
+  .mvp-stat-div { display: none; }
+}
+
+/* ── Problem / Solution ── */
+.mvp-problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.mvp-problem-card {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.mvp-problem-side,
+.mvp-solution-side {
+  padding: 24px 28px;
+}
+
+.mvp-problem-side {
+  background: color-mix(in srgb, #ff4b4b 6%, var(--panel));
+  border-bottom: 1px solid var(--line);
+}
+
+.mvp-solution-side {
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel));
+}
+
+.mvp-problem-label,
+.mvp-solution-label {
+  display: block;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.mvp-problem-label {
+  color: #e06060;
+}
+
+.mvp-solution-label {
+  color: var(--accent);
+}
+
+.mvp-problem-side p,
+.mvp-solution-side p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0;
+}
+
+.mvp-problem-side p {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .mvp-problems-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.site-light .mvp-stats-strip {
+  background: color-mix(in srgb, #f4f0f8 60%, transparent);
+}
+body.site-light .mvp-problem-side {
+  background: color-mix(in srgb, #ff4b4b 5%, #fff);
+}
+body.site-light .mvp-solution-side {
+  background: color-mix(in srgb, #c4186e 5%, #fff);
+}

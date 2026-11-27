@@ -86,6 +86,57 @@ export default function Page() {
         </div>
       </section>
 
+      {/* ── Stats strip ── */}
+      <div className="mvp-stats-strip">
+        <div className="mvp-stat"><span className="mvp-stat-num">50+</span><span className="mvp-stat-label">MVPs shipped</span></div>
+        <div className="mvp-stat-div" aria-hidden="true" />
+        <div className="mvp-stat"><span className="mvp-stat-num">9</span><span className="mvp-stat-label">Days to launch</span></div>
+        <div className="mvp-stat-div" aria-hidden="true" />
+        <div className="mvp-stat"><span className="mvp-stat-num">100%</span><span className="mvp-stat-label">Code ownership</span></div>
+        <div className="mvp-stat-div" aria-hidden="true" />
+        <div className="mvp-stat"><span className="mvp-stat-num">Fixed</span><span className="mvp-stat-label">Price — no surprises</span></div>
+      </div>
+
+      {/* ── Problem / Solution ── */}
+      <section className="section mvp-problems">
+        <div className="mvp-section-head">
+          <p className="eyebrow">WHY FOUNDERS COME TO US</p>
+          <h2>Heard this before?<br /><em>We've solved it.</em></h2>
+        </div>
+        <div className="mvp-problems-grid">
+          <div className="mvp-problem-card">
+            <div className="mvp-problem-side">
+              <span className="mvp-problem-label">The problem</span>
+              <p>"I have a great idea but no technical co-founder. I can't build it myself."</p>
+            </div>
+            <div className="mvp-solution-side">
+              <span className="mvp-solution-label">Our answer</span>
+              <p>We become your product team. Scope, build, and ship — all in 9 days, for a fixed price you agree before we start.</p>
+            </div>
+          </div>
+          <div className="mvp-problem-card">
+            <div className="mvp-problem-side">
+              <span className="mvp-problem-label">The problem</span>
+              <p>"I hired a freelancer. They went quiet after the deposit."</p>
+            </div>
+            <div className="mvp-solution-side">
+              <span className="mvp-solution-label">Our answer</span>
+              <p>Fixed scope written before we start. Daily updates throughout. No deposit disappears — you review before we build.</p>
+            </div>
+          </div>
+          <div className="mvp-problem-card">
+            <div className="mvp-problem-side">
+              <span className="mvp-problem-label">The problem</span>
+              <p>"I built it on a no-code tool and now I can't scale it."</p>
+            </div>
+            <div className="mvp-solution-side">
+              <span className="mvp-solution-label">Our answer</span>
+              <p>Real React / Next.js code — yours to keep, extend, and hand to any developer. No platform lock-in, ever.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── 9-Day Process ── */}
       <section className="section mvp-process" id="process">
         <div className="mvp-section-head">
