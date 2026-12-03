@@ -1,0 +1,472 @@
+/* ── Hiring page: full-page scroll experience ──────────────────────────── */
+
+/* ── Scroll snap on hiring pages ── */
+html:has(.hiring-page) {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+/* ── Section base: full viewport panels ── */
+.hiring-page .hiring-hero,
+.hiring-page .section.hiring-section {
+  min-height: 100svh;
+  max-width: none;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Full-bleed: center content up to 1080px via padding */
+  padding-left:  max(5.5%, calc((100vw - 1080px) / 2));
+  padding-right: max(5.5%, calc((100vw - 1080px) / 2));
+  padding-top: 90px;
+  padding-bottom: 90px;
+  position: relative;
+  overflow: hidden;
+  border-top: none;
+}
+
+/* ── Section-specific gradient backgrounds ── */
+.hiring-page .hiring-hero {
+  background:
+    radial-gradient(ellipse at 90% 10%, #f263b022 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 90%, #7a1e6e18 0%, transparent 55%),
+    var(--bg);
+}
+.hiring-page .hiring-answer {
+  background:
+    radial-gradient(ellipse at 15% 20%, #4c1d9522 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, #6d28d918 0%, transparent 50%),
+    #0e0a1a;
+}
+.hiring-page .hiring-trust {
+  background:
+    radial-gradient(ellipse at 80% 15%, #0f4c6020 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 85%, #1e3a5f18 0%, transparent 50%),
+    #090f1b;
+}
+.hiring-page .hiring-outcomes {
+  background:
+    radial-gradient(ellipse at 20% 20%, #312e8125 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #1e1b4b18 0%, transparent 50%),
+    #0a0a1c;
+}
+.hiring-page .hiring-capabilities {
+  background:
+    radial-gradient(ellipse at 90% 30%, #581c8720 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 70%, #3b076422 0%, transparent 50%),
+    #0d0b1a;
+}
+.hiring-page .hiring-specializations {
+  background:
+    radial-gradient(ellipse at 15% 15%, #9d174d20 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, #7f1d1d18 0%, transparent 50%),
+    #120810;
+}
+.hiring-page .hiring-fit {
+  background:
+    radial-gradient(ellipse at 80% 20%, #0c4a2920 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, #064e3b18 0%, transparent 50%),
+    #080f0d;
+}
+.hiring-page .hiring-process {
+  background:
+    radial-gradient(ellipse at 20% 25%, #4c1d9522 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 75%, #5b21b618 0%, transparent 50%),
+    #0c0a1c;
+}
+.hiring-page .hiring-evaluation {
+  background:
+    radial-gradient(ellipse at 85% 20%, #9f123922 0%, transparent 50%),
+    radial-gradient(ellipse at 15% 80%, #7f1d1d18 0%, transparent 55%),
+    #150810;
+}
+.hiring-page .hiring-proof {
+  background:
+    radial-gradient(ellipse at 20% 20%, #1e3a5f25 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #0f346018 0%, transparent 50%),
+    #080d18;
+}
+.hiring-page .hiring-pricing {
+  background:
+    radial-gradient(ellipse at 15% 85%, #1e1b4b22 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, #312e8118 0%, transparent 50%),
+    #09091c;
+}
+.hiring-page .hiring-comparison {
+  background:
+    radial-gradient(ellipse at 80% 30%, #0f346022 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 70%, #0a3d5518 0%, transparent 50%),
+    #07101a;
+}
+.hiring-page .hiring-developers {
+  background:
+    radial-gradient(ellipse at 20% 20%, #3b076422 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #581c8718 0%, transparent 50%),
+    #0d091a;
+}
+.hiring-page .hiring-faq {
+  background:
+    radial-gradient(ellipse at 85% 15%, #4a044e22 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 85%, #3b076418 0%, transparent 50%),
+    #0c0813;
+}
+.hiring-page .hiring-enquiry {
+  background:
+    radial-gradient(ellipse at 90% 10%, #f263b018 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 90%, #9c246e22 0%, transparent 50%),
+    #120b17;
+}
+
+/* ── Decorative background glyphs per section ── */
+.hiring-page .hiring-hero::before,
+.hiring-page .hiring-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hiring-page .hiring-answer::after {
+  content: '</>';
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: monospace;
+  font-size: clamp(80px, 12vw, 180px);
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 0.03;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.hiring-page .hiring-pricing::after {
+  content: '$';
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(150px, 20vw, 320px);
+  font-weight: 800;
+  color: #ffffff;
+  opacity: 0.03;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.hiring-page .hiring-process::after {
+  content: '01 → 04';
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(28px, 5vw, 72px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #ffffff;
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.hiring-page .hiring-proof::after {
+  content: '"';
+  position: absolute;
+  right: 4%;
+  top: 20%;
+  font-size: clamp(180px, 25vw, 400px);
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.hiring-page .hiring-outcomes::after {
+  content: '01';
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(150px, 20vw, 300px);
+  font-weight: 800;
+  color: #ffffff;
+  opacity: 0.03;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.hiring-page .hiring-faq::after {
+  content: '?';
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: clamp(180px, 24vw, 380px);
+  font-weight: 800;
+  color: #ffffff;
+  opacity: 0.03;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Section entry animations ── */
+@keyframes hs-fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hs-fade-left {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes hs-reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0% 0 0); }
+}
+
+.hs-animate {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s cubic-bezier(.22,.61,.36,1),
+              transform 0.6s cubic-bezier(.22,.61,.36,1);
+}
+.hs-animate.hs-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger children */
+.hs-animate:nth-child(1) { transition-delay: 0ms; }
+.hs-animate:nth-child(2) { transition-delay: 80ms; }
+.hs-animate:nth-child(3) { transition-delay: 160ms; }
+.hs-animate:nth-child(4) { transition-delay: 240ms; }
+.hs-animate:nth-child(5) { transition-delay: 320ms; }
+
+.hs-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s cubic-bezier(.22,.61,.36,1),
+              transform 0.5s cubic-bezier(.22,.61,.36,1);
+}
+.hs-stagger.hs-visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0ms; }
+.hs-stagger.hs-visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 90ms; }
+.hs-stagger.hs-visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 180ms; }
+.hs-stagger.hs-visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 270ms; }
+.hs-stagger.hs-visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 360ms; }
+.hs-stagger.hs-visible > *:nth-child(n+6) { opacity: 1; transform: none; transition-delay: 450ms; }
+
+/* ── Progress bar at top ── */
+.hs-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 100;
+  background: var(--line);
+}
+.hs-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #ff9fd6);
+  transition: width 0.4s ease;
+}
+
+/* ── Dot navigation ── */
+.hs-dots {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.hs-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s, transform 0.25s, height 0.25s;
+  flex-shrink: 0;
+}
+.hs-dot:hover {
+  background: rgba(255,255,255,0.5);
+  transform: scale(1.4);
+}
+.hs-dot-active {
+  background: var(--accent);
+  height: 20px;
+  border-radius: 3px;
+  transform: none;
+}
+
+/* ── Section: hero overrides ── */
+.hiring-page .hiring-hero {
+  padding-top: 108px; /* below sticky header */
+}
+
+/* ── Section heading sizes (tighten for viewport fit) ── */
+.hiring-page .hiring-section h2 {
+  font-size: clamp(28px, 3.5vw, 48px);
+}
+.hiring-page .hiring-hero h1 {
+  font-size: clamp(38px, 5vw, 68px);
+}
+
+/* ── Glance grid: horizontal on desktop ── */
+.hiring-page .hiring-glance {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+}
+.hiring-page .hiring-glance > div {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+}
+
+/* ── Grid layouts for section blocks ── */
+.hiring-page .hiring-outcomes .hiring-blocks,
+.hiring-page .hiring-capabilities .hiring-blocks,
+.hiring-page .hiring-specializations .hiring-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.hiring-page .hiring-outcomes .hiring-block,
+.hiring-page .hiring-capabilities .hiring-block,
+.hiring-page .hiring-specializations .hiring-block {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 20px 22px;
+  backdrop-filter: blur(6px);
+}
+
+.hiring-page .hiring-pricing .hiring-blocks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.hiring-page .hiring-pricing .hiring-block:last-child {
+  grid-column: span 1;
+}
+
+/* ── Process steps: horizontal timeline ── */
+.hiring-page .hiring-process .hiring-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.hiring-page .hiring-process .hiring-block {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 20px 22px;
+  position: relative;
+}
+
+/* ── Comparison table: clean panel ── */
+.hiring-page .table-scroll {
+  border-color: rgba(255,255,255,0.08);
+  border-radius: 8px;
+}
+
+/* ── FAQ: compact accordion ── */
+.hiring-page .hiring-faq {
+  border-color: rgba(255,255,255,0.07);
+}
+
+/* ── Enquiry section ── */
+.hiring-page .hiring-enquiry {
+  background: radial-gradient(ellipse at 90% 10%, #f263b018 0%, transparent 55%),
+              radial-gradient(ellipse at 10% 90%, #9c246e22 0%, transparent 50%),
+              #120b17;
+}
+
+/* ── Section border line ── */
+.hiring-page .section.hiring-section {
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ── Light theme ── */
+body.site-light .hiring-page .hiring-hero,
+body.site-light .hiring-page .section.hiring-section {
+  background: radial-gradient(ellipse at 80% 20%, #c4186e08 0%, transparent 55%), #faf7ff;
+}
+body.site-light .hiring-page .hiring-answer { background: radial-gradient(ellipse at 15% 20%, #c4186e0a 0%, transparent 55%), #f5f0fc; }
+body.site-light .hiring-page .hiring-trust { background: radial-gradient(ellipse at 80% 15%, #1e3a5f08 0%, transparent 55%), #f0f4f8; }
+body.site-light .hiring-page .hiring-outcomes { background: radial-gradient(ellipse at 20% 20%, #312e8108 0%, transparent 55%), #f0f0fb; }
+body.site-light .hiring-page .hiring-pricing { background: radial-gradient(ellipse at 15% 85%, #1e1b4b08 0%, transparent 55%), #f2f0fb; }
+body.site-light .hiring-page .hiring-faq { background: radial-gradient(ellipse at 85% 15%, #4a044e08 0%, transparent 55%), #faf0fb; }
+
+body.site-light .hs-dot { background: rgba(0,0,0,0.15); }
+body.site-light .hs-dot:hover { background: rgba(0,0,0,0.3); }
+body.site-light .hs-dot-active { background: var(--accent); }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hiring-page .hiring-pricing .hiring-blocks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hiring-page .hiring-pricing .hiring-block:last-child {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .hiring-page .hiring-hero,
+  .hiring-page .section.hiring-section {
+    padding-left: 6%;
+    padding-right: 6%;
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+  .hiring-page .hiring-outcomes .hiring-blocks,
+  .hiring-page .hiring-capabilities .hiring-blocks,
+  .hiring-page .hiring-specializations .hiring-blocks,
+  .hiring-page .hiring-pricing .hiring-blocks,
+  .hiring-page .hiring-process .hiring-blocks {
+    grid-template-columns: 1fr;
+  }
+  .hiring-page .hiring-pricing .hiring-block:last-child {
+    grid-column: span 1;
+  }
+  .hiring-page .hiring-glance {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hs-dots {
+    display: none;
+  }
+  /* Disable scroll hijack on mobile */
+  html:has(.hiring-page) {
+    scroll-snap-type: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-animate,
+  .hs-stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
