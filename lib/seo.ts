@@ -26,6 +26,7 @@ export const pages: Record<string, {title: string; description: string}> = {
   '/portfolio/': { title: 'MVP Portfolio | What We Build in 9 Days', description: 'Browse 10 ready-to-build MVP templates: AI chatbots, CRMs, booking systems, marketplaces and more. Each ships in 9 days from $999.' },
   '/contact/': { title: 'Contact Us | Discuss Your Project', description: 'Contact Developerz Hub at info@developerzhub.com for web, mobile or software development. Prepare a brief with your goals, stack and timeline.' },
   '/privacy/': { title: 'Privacy Information', description: 'How the Developerz Hub website handles project briefs, email enquiries, fonts and basic site delivery information.' },
+  '/website-packages/': { title: 'Website Packages | From $17/month', description: 'Managed website packages for small and growing businesses. From $17/month — responsive design, hosting, SSL, security and content updates included. No upfront cost.' },
   '/temp/': { title: 'We\'re Relaunching | Developerz Hub', description: 'Developerz Hub is undergoing a full relaunch. We\'ll be back shortly with a faster site and better services.' },
 } as const;
 export type PagePath = keyof typeof pages;
