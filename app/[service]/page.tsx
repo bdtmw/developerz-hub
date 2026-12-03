@@ -18,7 +18,6 @@ export default async function Page({params}:{params:Promise<{service:string}>}){
    <p className="draft-notice">LOCAL COPY DRAFT · Bracketed facts need completion.</p>
    <h1>{p.h1}</h1><p className="intro-description">{p.intro}</p>
    <div className="brief-actions"><a className="button" href="#hiring-enquiry">Prepare hiring brief ↗</a><a className="button light" href="#pricing">Compare hiring models ↓</a></div>
-   <p className="hiring-trust">Reviews: [ADD VERIFIED REVIEW SCORE, COUNT AND SOURCE]</p>
    <dl className="hiring-glance">{p.glance.map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
   </section>) }
   {p.sections.filter(section => service !== 'hire-react-developers' || section.id !== 'pricing').map(section=><section className={`section hiring-section hiring-${section.id}`} id={section.id} key={section.id}>
@@ -29,7 +28,7 @@ export default async function Page({params}:{params:Promise<{service:string}>}){
    {section.id==='fit'&&<nav aria-label="Alternative developer roles" className="hiring-related">{p.related.map(link=><Link href={link.path} key={link.path}>{link.label} ↗</Link>)}</nav>}
   </section>)}
   <section className="section hiring-section" id="faq"><h2>What else should you know before hiring a {p.name} developer?</h2><p className="section-answer">Use these answers to clarify the {p.name} responsibilities and the proposal terms still to confirm.</p>{p.faq.map(f=><details key={f.question} className="hiring-faq"><summary><h3>{f.question}</h3></summary><p>{f.answer}</p></details>)}</section>
-  <section className="section hiring-section hiring-enquiry" id="hiring-enquiry"><h2>Prepare your {p.name} hiring brief</h2><p>Describe the work, choose a hiring model to discuss and prepare your enquiry for info@developerzhub.com.</p><HiringBrief stack={p.name}/><p>Phone / WhatsApp: [ADD VERIFIED PHONE AND WHATSAPP LINK]. Booking alternative: [ADD BOOKING URL].</p></section>
-  <section className="section hiring-section hiring-footer"><h2>Explore related expertise and evidence</h2><p>Compare the linked roles with the {p.name} scope before choosing the next step.</p><nav className="hiring-related" aria-label="Related hiring resources">{p.related.map(link=><Link href={link.path} key={link.path}>{link.label} ↗</Link>)}<Link href={p.guide.path}>{p.guide.label} ↗</Link></nav><p>Related services page: [ADD {p.name.toUpperCase()} SERVICES PAGE URL]. Case studies: [ADD VERIFIED CASE STUDIES URL].</p></section>
+  <section className="section hiring-section hiring-enquiry" id="hiring-enquiry"><h2>Prepare your {p.name} hiring brief</h2><p>Describe the work, choose a hiring model to discuss and prepare your enquiry for <a href="mailto:info@developerzhub.com">info@developerzhub.com</a>.</p><HiringBrief stack={p.name}/><p>Prefer a call? <Link href="/contact/">Book a free scoping call ↗</Link></p></section>
+  <section className="section hiring-section hiring-footer"><h2>Explore related expertise and evidence</h2><p>Compare the linked roles with the {p.name} scope before choosing the next step.</p><nav className="hiring-related" aria-label="Related hiring resources">{p.related.map(link=><Link href={link.path} key={link.path}>{link.label} ↗</Link>)}<Link href={p.guide.path}>{p.guide.label} ↗</Link><Link href="/portfolio/">MVP portfolio ↗</Link></nav></section>
  </main>;
 }

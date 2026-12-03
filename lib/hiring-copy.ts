@@ -2,6 +2,7 @@ import {hiringAlternatives} from './hiring-alternatives';
 import {stackPages} from './expanded-services';
 import {serviceContent} from './service-content';
 import {hiringDossiers} from './hiring-dossiers';
+import {hiringFacts} from './hiring-facts';
 
 export type CopyBlock = {heading?:string; paragraphs?:string[]; items?:string[]};
 export type CopySection = {id:string; heading:string; answer:string; blocks:CopyBlock[]; table?:{headers:string[];rows:string[][]}};
@@ -41,7 +42,8 @@ export const hiringCopies:HiringCopy[]=sources.map(s=>{
  const topics=hiringDossiers[s.slug];
  if(!topics||topics.length!==8)throw new Error(`Eight capability dossiers required: ${s.slug}`);
  const t=topics.map(row=>{const [tool,task,check]=row.split('|');return {tool,task,check};});
- const mark=(label:string)=>`[ADD ${label}]`;
+ const facts=hiringFacts[s.slug]??{};
+ const mark=(label:string)=>facts[label]??`[ADD ${label}]`;
  const alternative=hiringAlternatives[s.slug];
  const related=[alternative[1],...s.related.filter(key=>key!==alternative[1])].filter(key=>sources.some(other=>other.slug===key)).slice(0,3).map(key=>({path:`/hire-${key}-developers/`,label:`Hire ${names[key]??sources.find(x=>x.slug===key)!.name} developers`}));
  const faq=[
